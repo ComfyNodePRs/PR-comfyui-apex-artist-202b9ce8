@@ -51,6 +51,14 @@
       "output_types": ["IMAGE", "STRING"]
     },
     {
+      "id": "ApexPromptPreset",
+      "display_name": "📝 Apex Prompt Preset Selector",
+      "description": "Professional prompt preset system with hierarchical categories, search, and dynamic management",
+      "category": "text/prompt",
+      "input_types": ["STRING"],
+      "output_types": ["STRING", "STRING", "STRING"]
+    },
+    {
       "id": "ApexDepthToNormal",
       "display_name": "🎯 Apex Depth to Normal",
       "description": "Convert depth maps to normal maps for advanced lighting workflows",
@@ -91,5 +99,5 @@
       "output_types": ["IMAGE", "STRING"]
     }
   ],
-  "version": "1.6.5"
+  "version": "1.7.0"
 }

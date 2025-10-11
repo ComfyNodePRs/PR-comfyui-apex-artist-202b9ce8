@@ -6,6 +6,14 @@ from .apex_blur import ApexBlur
 from .apex_sharpen import ApexSharpen
 from .apex_rgb_curve import ApexRGBCurve
 from .apex_upscale import ApexUpscaleBy
+from .apex_prompt_preset import ApexPromptPreset
+
+# Import API server to initialize routes
+try:
+    from . import apex_prompt_preset_api
+except ImportError:
+    print("Warning: Could not import apex_prompt_preset_api")
+
 NODE_CLASS_MAPPINGS = {
     "ApexSmartResize": ApexSmartResize,
     "ApexDepthToNormal": ApexDepthToNormal,
@@ -14,6 +22,7 @@ NODE_CLASS_MAPPINGS = {
     "ApexSharpen": ApexSharpen,
     "ApexRGBCurve": ApexRGBCurve,
     "ApexUpscaleBy": ApexUpscaleBy,
+    "ApexPromptPreset": ApexPromptPreset,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
@@ -24,6 +33,7 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "ApexSharpen": "Apex Sharpen",
     "ApexRGBCurve": "Apex RGB Curve",
     "ApexUpscaleBy": "Apex Upscale By Ratio",
+    "ApexPromptPreset": "Apex Prompt Preset Selector",
 }
 
 WEB_DIRECTORY = "./web"

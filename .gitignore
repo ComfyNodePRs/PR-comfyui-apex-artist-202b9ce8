@@ -19,8 +19,9 @@ ENV/
 *.swp
 *.swo
 
-# Large model files (but allow models/ directory for Qwen2.5-0.5B ~500MB)
-# models/  ← Commented out to include small LLM model in repo
+# Large model files and model cache
+# Ignore the models/ cache directory to avoid committing large model files
+models/
 *.pth
 *.pt
 *.safetensors

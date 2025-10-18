@@ -29,6 +29,18 @@ Professional VFX and image processing custom nodes for ComfyUI, including:
 - Fixes seed=None bug for reliable INT conversion
 - Output is suitable for further refinement or direct use
 
+### Other Nodes Summary
+- `Apex Smart Resize` — intelligent resizing with aspect-aware algorithms and high-quality interpolation modes.
+- `Apex Upscale By Ratio` — precise, high-quality upscaling by user-defined ratios.
+- `Apex Depth to Normal` — converts depth maps to normal maps for advanced lighting and shading workflows.
+- `Apex Stable Normal` — stable normal map generation using state-of-the-art algorithms for consistent results.
+- `Apex Layer Blend` — Photoshop-style layer blending modes for complex compositing.
+- `Apex Blur` — multiple optimized blur algorithms (separable kernels and performance-focused implementations).
+- `Apex Sharpen` — professional sharpening with adjustable strength and edge-aware behavior.
+- `Apex Prompt Preset Selector` — hierarchical prompt presets, search, and quick insertion for prompt workflows.
+- `Apex Load Image` — helper node for image import and preprocessing in ComfyUI flows.
+- `Apex Last Frame` — utility node for extracting the last frame from video inputs or sequences.
+
 ## Usage
 - Place nodes in ComfyUI's custom_nodes directory
 - Use the UI to configure prompt, seed, and quality options

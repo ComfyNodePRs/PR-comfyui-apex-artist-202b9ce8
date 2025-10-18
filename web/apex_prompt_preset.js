@@ -573,61 +573,6 @@ app.registerExtension({
             const onAdded = nodeType.prototype.onAdded;
             nodeType.prototype.onAdded = function() {
                 onAdded?.apply(this, arguments);
-                
-                // Add preset manager button
-                this.addWidget("button", "Manage Presets", "manage", () => {
-                    presetManager.currentNode = this;
-                    presetManager.createPresetManagerDialog();
-                });
-                
-                // Add quick preview widget
-                const previewWidget = this.addWidget("text", "preview", "", null, {
-                    multiline: true
-                });
-                previewWidget.inputEl.readOnly = true;
-                previewWidget.inputEl.style.height = "60px";
-                previewWidget.inputEl.style.fontSize = "11px";
-                previewWidget.inputEl.style.opacity = "0.7";
-                
-                // Update preview when preset changes
-                const updatePreview = () => {
-                    const categoryWidget = this.widgets.find(w => w.name === "category");
-                    const presetWidget = this.widgets.find(w => w.name === "preset_name");
-                    
-                    if (categoryWidget && presetWidget) {
-                        const [cat, name] = presetWidget.value.includes("/") ? 
-                            presetWidget.value.split("/", 2) : 
-                            [categoryWidget.value, presetWidget.value];
-                        
-                        const preset = presetManager.presets[cat]?.[name];
-                        if (preset) {
-                            previewWidget.value = `${preset.description || ''}\n\n${preset.prompt}`;
-                        }
-                    }
-                };
-                
-                // Hook into widget callbacks
-                const categoryWidget = this.widgets.find(w => w.name === "category");
-                const presetWidget = this.widgets.find(w => w.name === "preset_name");
-                
-                if (categoryWidget) {
-                    const originalCallback = categoryWidget.callback;
-                    categoryWidget.callback = function(...args) {
-                        originalCallback?.apply(this, args);
-                        updatePreview();
-                    };
-                }
-                
-                if (presetWidget) {
-                    const originalCallback = presetWidget.callback;
-                    presetWidget.callback = function(...args) {
-                        originalCallback?.apply(this, args);
-                        updatePreview();
-                    };
-                }
-                
-                // Initial preview update
-                setTimeout(updatePreview, 100);
             };
         }
     }

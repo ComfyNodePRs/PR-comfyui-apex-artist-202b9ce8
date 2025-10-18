@@ -5,7 +5,7 @@ The **Apex Prompt Preset Selector** is an elaborate and professional prompt mana
 ## Features
 
 ### 🎯 Core Features
-- **Hierarchical Categories**: Organize prompts by categories (General, Photography, Art Styles, Atmosphere, Technical, Negative)
+- **Hierarchical Categories**: Organize prompts by categories (General, Photography, Art Styles, Atmosphere, Technical, Apex Lighting, Apex Environment, Negative)
 - **Advanced Search**: Real-time search across categories, names, descriptions, and tags
 - **Multiple Output Modes**: Replace, Prepend, or Append to existing text
 - **Weight Management**: Individual preset weights with multiplier support
@@ -44,6 +44,23 @@ The **Apex Prompt Preset Selector** is an elaborate and professional prompt mana
 - **Ultra High Detail**: Maximum technical quality
 - **HDR Enhanced**: High dynamic range processing
 - **Film Grain**: Analog film aesthetic
+
+#### Apex Lighting
+- **Cinematic Key Light**: Professional film lighting setup
+- **Soft Portrait Light**: Flattering portrait illumination
+- **Moody Rim Light**: Dramatic edge lighting effects
+- **Natural Window Light**: Organic window lighting
+- **Neon Glow Effect**: Cyberpunk neon lighting
+- **Apex Studio**: Professional studio with neutral key, soft fill, and orange rim lighting
+- **Golden Portrait**: Warm sunlight creating golden portraits with classical beauty
+
+#### Apex Environment
+- **Urban Cityscape**: Modern metropolitan settings
+- **Natural Landscape**: Outdoor scenic environments
+- **Industrial Setting**: Mechanical factory aesthetics
+- **Minimalist Space**: Clean uncluttered backgrounds
+- **Fantasy Realm**: Magical otherworldly landscapes
+- **Vintage Interior**: Classic retro interior spaces
 
 #### Negative
 - **Quality Issues**: Common problems to avoid

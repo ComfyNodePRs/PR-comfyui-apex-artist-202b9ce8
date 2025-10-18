@@ -6,7 +6,7 @@ from .apex_blur import ApexBlur
 from .apex_sharpen import ApexSharpen
 from .apex_rgb_curve import ApexRGBCurve
 from .apex_upscale import ApexUpscaleBy
-from .apex_prompt import ApexPromptPreset
+from .apex_random_prompt import ApexPromptPreset
 from .apex_auto_prompt import ApexAutoPrompt
 from .apex_load_image import ApexLoadImage
 from .apex_last_frame import ApexLastFrame, ApexGetFrame, ApexBatchInfo
@@ -41,7 +41,7 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "ApexSharpen": "Apex Sharpen",
     "ApexRGBCurve": "Apex RGB Curve",
     "ApexUpscaleBy": "Apex Upscale By Ratio",
-    "ApexPromptPreset": "Apex Prompt",
+    "ApexPromptPreset": "Apex Random Prompt",
     "ApexAutoPrompt": "Apex Auto Prompt",
     "ApexLoadImage": "Apex Load Image",
     "ApexLastFrame": "Apex Last Frame",

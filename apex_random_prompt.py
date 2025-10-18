@@ -32,6 +32,7 @@ class ApexPromptPreset:
         return {
             "required": {
                 "input_text": ("STRING", {"multiline": True, "default": ""}),
+                "seed": ("INT", {"default": 0, "min": 0, "max": 0xffffffffffffffff}),
                 "environment_preset": (environment_presets, {"default": "None"}),
                 "lighting_preset": (lighting_presets, {"default": "None"}),
             }
@@ -146,36 +147,21 @@ class ApexPromptPreset:
         else:
             return f"[{prompt}:{multiplier:.1f}]"
 
-    def process_random_brackets(self, text: str) -> str:
+    def process_random_brackets(self, text: str, seed: int) -> str:
         """
         Process brackets with random selection.
         Example: "woman in a [flower field, alien landscape, new york street]"
         Will randomly pick one option from the bracketed list.
-        
-        Simple integer-based random selection for each bracket.
         """
-        import time
+        import random
+        
+        # Set random seed for reproducibility
+        random.seed(seed)
         
         # Pattern to match [option1, option2, option3]
         pattern = r'\[([^\]]+)\]'
         
-        # Find all brackets in the text
-        all_matches = list(re.finditer(pattern, text))
-        total_brackets = len(all_matches)
-        
-        if total_brackets == 0:
-            return text  # No brackets, return original text
-        
-        # Generate random integers for each bracket based on their option count
-        # Use time + position to ensure different results each execution
-        base_time = int(time.time() * 1000000)
-        
-        counter = [0]  # Track which bracket we're processing
-        
         def replace_bracket(match):
-            bracket_index = counter[0]
-            counter[0] += 1
-            
             # Get options from bracket content
             content = match.group(1)
             options = [opt.strip() for opt in content.split(',') if opt.strip()]
@@ -183,24 +169,22 @@ class ApexPromptPreset:
             if not options:
                 return ""
             
-            # Generate random index based on time and bracket position
-            # Use modulo to get index within range of available options
-            random_factor = (base_time + bracket_index * 7919) % 1000000
-            selected_index = random_factor % len(options)
-            
-            return options[selected_index]
+            # Pick a random option based on the seed
+            return random.choice(options)
         
         # Replace all brackets with random selections
-        processed_text = re.sub(pattern, replace_bracket, text)
-        return processed_text
+        return re.sub(pattern, replace_bracket, text)
 
-    def combine_prompts(self, input_text: str, environment_preset: str = "None", 
+    def combine_prompts(self, input_text: str, seed: int = 0, environment_preset: str = "None", 
                        lighting_preset: str = "None") -> tuple:
         """Combine input text with environment and lighting prompts."""
+        # Fallback if seed is None
+        if seed is None:
+            seed = 0
         
         # Process random brackets in input text first
         if input_text.strip():
-            input_text = self.process_random_brackets(input_text)
+            input_text = self.process_random_brackets(input_text, seed)
         
         # Get actual prompt text from presets if selected
         env_text = ""
@@ -245,5 +229,5 @@ NODE_CLASS_MAPPINGS = {
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "ApexPromptPreset": "Apex Prompt"
+    "ApexPromptPreset": "Apex Random Prompt"
 }

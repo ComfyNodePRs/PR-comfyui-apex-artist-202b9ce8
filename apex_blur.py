@@ -84,7 +84,7 @@ class ApexBlur:
     RETURN_TYPES = ("IMAGE", "STRING")
     RETURN_NAMES = ("blurred_image", "blur_info")
     FUNCTION = "apply_blur"
-    CATEGORY = "ApexArtist/Effects"
+    CATEGORY = "Apex Artist/Effects"
 
     def apply_blur(self, image, blur_type="gaussian", radius=5.0, strength=1.0, 
                    angle=0.0, center_x=0.5, center_y=0.5, edge_threshold=0.1, mask=None):

@@ -68,7 +68,7 @@ class ApexSharpen:
     RETURN_TYPES = ("IMAGE", "STRING")
     RETURN_NAMES = ("sharpened_image", "sharpen_info")
     FUNCTION = "apply_sharpening"
-    CATEGORY = "ApexArtist/Enhancement"
+    CATEGORY = "Apex Artist/Enhancement"
     
     def apply_sharpening(self, image, algorithm="Unsharp Mask", strength=1.0, radius=1.0, 
                         threshold=0.0, preserve_highlights=True, preserve_shadows=True,

@@ -97,7 +97,7 @@ class ApexSmartResize:
     RETURN_TYPES = ("IMAGE", "INT", "INT", "FLOAT", "STRING", "STRING")
     RETURN_NAMES = ("image", "width", "height", "scale_factor", "resolution_info", "console_log")
     FUNCTION = "smart_resize"
-    CATEGORY = "ApexArtist/Image"
+    CATEGORY = "Apex Artist/Image"
 
     def smart_resize(self, image, resolution_set, snap_method, resize_mode, interpolation, show_candidates):
         

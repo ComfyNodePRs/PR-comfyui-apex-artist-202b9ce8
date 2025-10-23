@@ -124,7 +124,15 @@ class ApexLoadImage:
         actual_image = self.get_next_image(image, batch_mode, batch_index, folder_filter, custom_image_list)
         image_path = folder_paths.get_annotated_filepath(actual_image)
         
-        img = node_helpers.pillow(Image.open, image_path)
+        # Safe open: catch errors from PIL and return empty tensors instead of raising
+        try:
+            img = node_helpers.pillow(Image.open, image_path)
+        except Exception as e:
+            print(f"[Apex Load Image] Failed to open image {image_path}: {e}")
+            # Return an empty placeholder image/mask to avoid crashing downstream
+            empty_image = torch.zeros((1, 1, 1, 3), dtype=torch.float32)
+            empty_mask = torch.zeros((1, 1, 1), dtype=torch.float32)
+            return (empty_image, empty_mask, 0, 0, actual_image)
         
         output_images = []
         output_masks = []
@@ -173,8 +181,12 @@ class ApexLoadImage:
                 
                 # Only resize if dimensions changed
                 if (new_w, new_h) != (original_w, original_h):
-                    # Always use Lanczos for high quality resizing
-                    image_pil = image_pil.resize((new_w, new_h), Image.Resampling.LANCZOS)
+                    # Use Lanczos for high quality resizing. Older Pillow versions may not have Image.Resampling
+                    try:
+                        resample = Image.Resampling.LANCZOS
+                    except Exception:
+                        resample = Image.LANCZOS
+                    image_pil = image_pil.resize((new_w, new_h), resample)
             
             if len(output_images) == 0:
                 w = image_pil.size[0]
@@ -187,11 +199,13 @@ class ApexLoadImage:
             image_tensor = torch.from_numpy(image_np)[None,]
             
             if 'A' in i.getbands():
-                mask = np.array(i.getchannel('A')).astype(np.float32) / 255.0
-                mask = 1. - torch.from_numpy(mask)
+                mask_np = np.array(i.getchannel('A')).astype(np.float32) / 255.0
+                mask = torch.from_numpy(mask_np).to(dtype=torch.float32, device='cpu')
+                mask = 1.0 - mask
             elif i.mode == 'P' and 'transparency' in i.info:
-                mask = np.array(i.convert('RGBA').getchannel('A')).astype(np.float32) / 255.0
-                mask = 1. - torch.from_numpy(mask)
+                mask_np = np.array(i.convert('RGBA').getchannel('A')).astype(np.float32) / 255.0
+                mask = torch.from_numpy(mask_np).to(dtype=torch.float32, device='cpu')
+                mask = 1.0 - mask
             else:
                 mask = torch.zeros((h, w), dtype=torch.float32, device="cpu")
             
@@ -202,6 +216,11 @@ class ApexLoadImage:
             output_image = torch.cat(output_images, dim=0)
             output_mask = torch.cat(output_masks, dim=0)
         else:
+            # Guard: if no frames were collected (corrupt image), return empty placeholders
+            if not output_images:
+                empty_image = torch.zeros((1, 1, 1, 3), dtype=torch.float32)
+                empty_mask = torch.zeros((1, 1, 1), dtype=torch.float32)
+                return (empty_image, empty_mask, 0, 0, actual_image)
             output_image = output_images[0]
             output_mask = output_masks[0]
         

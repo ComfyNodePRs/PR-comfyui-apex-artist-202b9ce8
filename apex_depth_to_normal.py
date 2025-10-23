@@ -51,7 +51,7 @@ class ApexDepthToNormal:
     RETURN_TYPES = ("IMAGE", "STRING")
     RETURN_NAMES = ("normal_map", "info")
     FUNCTION = "depth_to_normal"
-    CATEGORY = "ApexArtist/Compositing"
+    CATEGORY = "Apex Artist/Compositing"
     
     def depth_to_normal(self, depth_map, strength=12.0, invert=False, auto_invert_depth=False, blur=0.0, enhance_details=0.0):
         print("ApexDepthToNormal: Processing depth map")
